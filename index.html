@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маркус — Пушистое облачко</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      background-color: #f9fbfd;
+      line-height: 1.6;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #2b3a4a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 60px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      color: #fff;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #e2eef8;
+      color: #2b3a4a;
+    }
+
+    main {
+      margin-top: 60px;
+    }
+
+    section {
+      padding: 60px 10%;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 40px;
+      color: #2b3a4a;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #dcebf7 0%, #eef5fb 100%);
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero-img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 8px solid #fff;
+      box-shadow: 0 10px 25px rgba(43, 58, 74, 0.15);
+      margin-bottom: 25px;
+      background-color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      color: #2b3a4a;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #556b82;
+      max-width: 600px;
+    }
+
+    .story-section {
+      background-color: #fff;
+    }
+
+    .story-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .story-img {
+      flex: 1;
+      max-width: 420px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      background-color: #eef5fb;
+    }
+
+    .story-text {
+      flex: 1;
+    }
+
+    .story-text h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #2b3a4a;
+    }
+
+    .story-text p {
+      margin-bottom: 15px;
+      font-size: 17px;
+      color: #4a5568;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .badge {
+      background-color: #e2eef8;
+      color: #2b3a4a;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .gallery-section {
+      background-color: #f0f4f8;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background-color: #dcebf7;
+    }
+
+    .card-content {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .card-content h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #2b3a4a;
+    }
+
+    .card-content p {
+      font-size: 15px;
+      color: #556b82;
+    }
+
+    footer {
+      background-color: #2b3a4a;
+      color: #fff;
+      padding: 50px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    footer h2 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    footer p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .treat-btn {
+      background-color: #ff7b54;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .treat-btn:hover {
+      background-color: #ff6337;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .story-container {
+        flex-direction: column;
+      }
+      .story-img {
+        max-width: 100%;
+        width: 100%;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 8px;
+      }
+      .nav-links a {
+        font-size: 14px;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-grid">
+  <header class="navbar">
+    <div class="logo">☁️ МАРКУС</div>
+    <nav class="nav-links">
+      <a href="#home">Главная</a>
+      <a href="#story">О Маркусе</a>
+      <a href="#gallery">Фотоальбом</a>
+      <a href="#club">Вкусняшки</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <img src="markus-main.jpg" alt="Главное фото Маркуса" class="hero-img">
+      <h1>Привет, я Маркус!</h1>
+      <p>Мне 7 лет, я официальный эксперт по пушистости, профессиональный бегун за мячиком и самое мягкое облачко на районе.</p>
+    </section>
+
+    <section id="story" class="story-section">
+      <h2>История облачка</h2>
+      <div class="story-container">
+        <img src="markus-story.jpg" alt="Маркус отдыхает" class="story-img">
+        <div class="story-text">
+          <h3>7 лет чистого позитива</h3>
+          <p>Говорят, в 7 лет собаки становятся солидными и спокойными, но Маркус об этом не читал. Его уровень энергии позволяет заряжать целый квартал, а главная миссия каждого дня — убедиться, что все игрушки проверены на прочность.</p>
+          <p>Когда Маркус ложится спать, отличить его от большой пуховой подушки или грозовой тучки практически невозможно.</p>
+          <div class="badges">
+            <span class="badge">🎂 Возраст: 7 лет</span>
+            <span class="badge">☁️ Порода: Пушистое облачко</span>
+            <span class="badge">🎾 Хобби: Бесконечные игры</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <h2>Будни Маркуса</h2>
+      <div class="gallery-grid">
+        <div class="card">
+          <img src="markus-1.jpg" alt="Маркус играет">
+          <div class="card-content">
+            <h3>Режим «Турбо-игрун»</h3>
+            <p>Ни один мячик не уйдет незамеченным. Скорость реакции — 100%, уровень радости — бесконечность.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="markus-2.jpg" alt="Пушистый портрет">
+          <div class="card-content">
+            <h3>100% облачность</h3>
+            <p>Тот самый момент, когда после расчесывания объем увеличивается ровно в два раза.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="markus-3.jpg" alt="Маркус на прогулке">
+          <div class="card-content">
+            <h3>Инспекция парка</h3>
+            <p>Ежедневный обход территории, проверка всех кустов и сбор комплиментов от прохожих.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="club">
+    <h2>Фан-клуб Маркуса</h2>
+    <p>Понравилось облачко? Нажми на кнопку, чтобы отправить виртуальную косточку!</p>
+    <button class="treat-btn" onclick="alert('Гав! Маркус получил вкусняшку и виляет хвостом! 🦴☁️')">🦴 Угостить Маркуса</button>
+  </footer>
+</div>
+
+</body>
+</html>
